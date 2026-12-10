@@ -100,7 +100,9 @@ jobs:
           go-version-file: "go.mod"
 
       - name: Install Changie
-        run: go install github.com/miniscruff/changie@latest
+        # Vaste versie: @latest vraagt soms een nieuwere Go dan go.mod van de repo
+        # (v1.27.0 vereist Go 1.27). Ophogen als de repo's die Go-versie hebben.
+        run: go install github.com/miniscruff/changie@v1.26.0
 
       - name: Check for unreleased fragments
         id: fragments
