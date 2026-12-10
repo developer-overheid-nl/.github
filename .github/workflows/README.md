@@ -105,7 +105,7 @@ golangci-lint, `go test` met coverage-drempel en een Docker-build als controle (
 
 | Input | Standaard |
 | --- | --- |
-| `golangci-lint-version` | `v2.12.2` |
+| `golangci-lint-version` | `v2.16.0` |
 | `coverage-threshold` | `80` (`0` schakelt de drempel uit) |
 | `coverpkg` | `""` (bijv. `./...`) |
 | `docker-build` | `true` |
