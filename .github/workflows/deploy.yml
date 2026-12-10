@@ -355,7 +355,7 @@ jobs:
 
           > [!IMPORTANT]
           > Vergeet niet eerst openstaande changelog updates te mergen!
-          > Changeset: Een PR met titel `Version Packages`.
+          > Changeset: Een PR met titel \`Version Packages\`.
           "
 
           PR_NUMBER="$(gh pr list \
