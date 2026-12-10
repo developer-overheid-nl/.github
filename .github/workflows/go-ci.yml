@@ -9,7 +9,7 @@ on:
       golangci-lint-version:
         required: false
         type: string
-        default: v2.12.2
+        default: v2.16.0
       coverage-threshold:
         description: "Minimale totale coverage in procenten; 0 schakelt de drempel uit"
         required: false
