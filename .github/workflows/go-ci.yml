@@ -1,7 +1,7 @@
 name: Go CI
 
-# Herbruikbare Go-CI: golangci-lint, tests met coverage-drempel en een
-# Docker-build als controle. Deze workflow pusht geen images; dat doet deploy.yml.
+# Herbruikbare Go-CI: golangci-lint, controle op go.mod/go.sum en bekende
+# kwetsbaarheden, tests met coverage-drempel en een Docker-build als controle. Deze workflow pusht geen images; dat doet deploy.yml.
 
 on:
   workflow_call:
@@ -25,6 +25,15 @@ on:
         required: false
         type: boolean
         default: true
+      govulncheck:
+        description: "Draai govulncheck; faalt bij kwetsbaarheden die de code echt aanroept"
+        required: false
+        type: boolean
+        default: true
+      govulncheck-version:
+        required: false
+        type: string
+        default: v1.11.0
 
 permissions:
   contents: read
@@ -46,6 +55,29 @@ jobs:
         with:
           version: ${{ inputs.golangci-lint-version }}
           args: --timeout=5m
+
+  deps:
+    name: Dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: go.mod
+      - name: go mod tidy
+        run: |
+          if ! go mod tidy -diff; then
+            echo "::error::go.mod of go.sum is niet netjes; draai 'go mod tidy' en commit het resultaat."
+            exit 1
+          fi
+      - name: govulncheck
+        if: inputs.govulncheck
+        env:
+          GOVULNCHECK_VERSION: ${{ inputs.govulncheck-version }}
+        run: go run "golang.org/x/vuln/cmd/govulncheck@${GOVULNCHECK_VERSION}" ./...
 
   test:
     name: Test

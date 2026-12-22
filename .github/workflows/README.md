@@ -101,7 +101,9 @@ is optioneel en bevat Docker build-secrets, één per regel in de vorm `"ID=waar
 
 ## go-ci.yml
 
-golangci-lint, `go test` met coverage-drempel en een Docker-build als controle (zonder push).
+golangci-lint, een controle op dependencies, `go test` met coverage-drempel en een Docker-build als
+controle (zonder push). De job *Dependencies* faalt als `go mod tidy` iets zou veranderen, of als
+`govulncheck` een kwetsbaarheid vindt die de code echt aanroept.
 
 | Input | Standaard |
 | --- | --- |
@@ -109,6 +111,8 @@ golangci-lint, `go test` met coverage-drempel en een Docker-build als controle (
 | `coverage-threshold` | `80` (`0` schakelt de drempel uit) |
 | `coverpkg` | `""` (bijv. `./...`) |
 | `docker-build` | `true` |
+| `govulncheck` | `true` |
+| `govulncheck-version` | `v1.11.0` |
 
 ## json-ci.yml
 
